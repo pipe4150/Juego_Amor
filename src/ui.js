@@ -42,7 +42,7 @@ export function renderAuth(state, authBusy) {
       <label>Nombre de usuario<input name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Por ejemplo, Alex"></label>
       <label>Contraseña única<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"></label>
       <label>Repite la contraseña<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
-      <label class="check-row"><input name="adult" type="checkbox" required><span>Confirmo que ambos somos adultos y que jugaremos solo con consentimiento mutuo, pausa y liberación inmediata.</span></label>
+      
       <button class="button primary" type="submit" ${authBusy ? "disabled" : ""}>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
     </form>` : ""}
     ${hasAccounts ? `<form id="login-form" class="stack login-form">
@@ -119,7 +119,7 @@ function renderChallenge(state) {
     ${ideas.length
       ? `<button class="button primary full-width" type="button" data-action="draw">Revelar la carta</button>`
       : `<div class="empty">${emptyMessage}</div>`}
-    <p class="footer-note">La carta sorteada aparece sola. El reto comienza después de que ambas personas confirmen.</p>
+    
   </div>`;
 }
 
@@ -160,7 +160,7 @@ export function renderGame(state, account) {
   return `<div class="app-head">
     <div><p class="eyebrow">Hola, ${escapeHtml(account.name)}</p><h2>Elijan el ritmo juntos</h2></div>
     <div class="actions">
-      <button class="button danger" type="button" data-action="pause">Pausar / salir</button>
+      
       <button class="button secondary" type="button" data-action="logout">Cerrar sesión</button>
     </div>
   </div>
