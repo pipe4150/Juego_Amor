@@ -27,7 +27,9 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 
 ## Identidad visual y turnos
 
-La interfaz usa el fondo ilustrado de la luna con capas oscuras para conservar la legibilidad, además de detalles rojos y marfil. Las ilustraciones de gatos están dibujadas como SVG originales. La primera cuenta se representa con el gato macho y la segunda con la gata hembra; el perfil cuyo turno está activo se resalta y muestra «Gira ahora». Si todavía no hay una segunda cuenta, su gata aparece como perfil pendiente.
+La interfaz muestra directamente el fondo ilustrado de la luna, sin una capa oscura encima. Los controles y las tarjetas conservan fondos propios para mantener el contraste. Las ilustraciones de gatos están dibujadas como SVG originales. La primera cuenta se representa con el gato macho y la segunda con la gata hembra; el perfil cuyo turno está activo se resalta y muestra «Gira ahora». Si todavía no hay una segunda cuenta, su gata aparece como perfil pendiente.
+
+Las opciones «Reglas» y «Acuerdos» están en botones desplegables de la esquina superior derecha para mantener despejada la pantalla principal.
 
 Los mensajes de cambios deben seguir [las convenciones de commits](../commit-conventions.md).
 

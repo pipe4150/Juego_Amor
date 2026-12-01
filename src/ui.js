@@ -11,17 +11,23 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function rulesMarkup() {
-  return `<section class="rules" aria-labelledby="rules-title">
-    <h3 id="rules-title">Acuerdos antes de jugar</h3>
-    <ul>
-      
-      
-      
-      <li>La secuencia normal de una restricción requiere cinco rondas completas.</li>
-      
-    </ul>
-  </section>`;
+function infoCornerMarkup() {
+  return `<nav class="info-corner" aria-label="Información del juego">
+    <details class="info-disclosure" name="game-info">
+      <summary>Reglas</summary>
+      <div class="info-popover">
+        <h3>Privacidad y acceso</h3>
+        <p>No compartan una contraseña que ya usen en otros servicios. En modo local, la contraseña solo separa el acceso dentro de la interfaz: no cifra los retos ni impide que alguien con acceso a este perfil del navegador los lea. No hay sincronización entre dispositivos.</p>
+      </div>
+    </details>
+    <details class="info-disclosure" name="game-info">
+      <summary>Acuerdos</summary>
+      <div class="info-popover">
+        <h3>Acuerdos antes de jugar</h3>
+        <ul><li>La secuencia normal de una restricción requiere cinco rondas completas.</li></ul>
+      </div>
+    </details>
+  </nav>`;
 }
 
 export function renderAuth(state, authBusy) {
@@ -31,27 +37,27 @@ export function renderAuth(state, authBusy) {
     `<option value="${escapeHtml(account.name)}">${escapeHtml(account.name)}</option>`
   ).join("");
 
-  return `<section class="card auth-card">
-    <p class="eyebrow">${hasAccounts ? "Acceso en este dispositivo" : "Configuren su espacio"}</p>
-    <h2>${full ? "Entrar al juego" : hasAccounts ? "Crear la segunda cuenta o entrar" : "Crear la primera cuenta"}</h2>
-    <p class="muted">${hasAccounts
-      ? "Cada persona utiliza su propio nombre y contraseña. La app permite un máximo de dos cuentas locales."
-      : "Creen una cuenta para cada persona. La app almacena un verificador derivado de la contraseña con una sal, no la contraseña en texto legible."}</p>
-    <div class="notice">No compartan una contraseña que ya usen en otros servicios. En modo local, la contraseña solo separa el acceso dentro de la interfaz: no cifra los retos ni impide que alguien con acceso a este perfil del navegador los lea. No hay sincronización entre dispositivos.</div>
-    ${!full ? `<form id="create-account-form" class="stack">
-      <label>Nombre de usuario<input name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Por ejemplo, Alex"></label>
-      <label>Contraseña única<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"></label>
-      <label>Repite la contraseña<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
-      
-      <button class="button primary" type="submit" ${authBusy ? "disabled" : ""}>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
-    </form>` : ""}
-    ${hasAccounts ? `<form id="login-form" class="stack login-form">
-      <label>Cuenta<select name="name" autocomplete="username" required>${options}</select></label>
-      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
-      <button class="button ${full ? "primary" : "secondary"}" type="submit" ${authBusy ? "disabled" : ""}>Entrar</button>
-    </form>` : ""}
-    ${rulesMarkup()}
-  </section>`;
+  return `<div class="auth-view">
+    ${infoCornerMarkup()}
+    <section class="card auth-card">
+      <p class="eyebrow">${hasAccounts ? "Acceso en este dispositivo" : "Configuren su espacio"}</p>
+      <h2>${full ? "Entrar al juego" : hasAccounts ? "Crear la segunda cuenta o entrar" : "Crear la primera cuenta"}</h2>
+      <p class="muted">${hasAccounts
+        ? "Cada persona utiliza su propio nombre y contraseña. La app permite un máximo de dos cuentas locales."
+        : "Creen una cuenta para cada persona. La app almacena un verificador derivado de la contraseña con una sal, no la contraseña en texto legible."}</p>
+      ${!full ? `<form id="create-account-form" class="stack">
+        <label>Nombre de usuario<input name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Por ejemplo, Alex"></label>
+        <label>Contraseña única<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"></label>
+        <label>Repite la contraseña<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button primary" type="submit" ${authBusy ? "disabled" : ""}>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
+      </form>` : ""}
+      ${hasAccounts ? `<form id="login-form" class="stack login-form">
+        <label>Cuenta<select name="name" autocomplete="username" required>${options}</select></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button ${full ? "primary" : "secondary"}" type="submit" ${authBusy ? "disabled" : ""}>Entrar</button>
+      </form>` : ""}
+    </section>
+  </div>`;
 }
 
 function getAccountIdeas(state, account, level) {
@@ -157,14 +163,15 @@ export function renderGame(state, account) {
        <button class="button danger full-width" type="button" data-action="release">Liberación de emergencia</button>`
     : `<p class="muted">No hay ninguna restricción activa.</p>`;
 
-  return `<div class="app-head">
+  return `<div class="game-view">
+    ${infoCornerMarkup()}
+    <div class="app-head">
     <div><p class="eyebrow">Hola, ${escapeHtml(account.name)}</p><h2>Elijan el ritmo juntos</h2></div>
     <div class="actions">
-      
       <button class="button secondary" type="button" data-action="logout">Cerrar sesión</button>
     </div>
-  </div>
-  <section class="card panel game-panel">
+    </div>
+  <section class="game-panel">
     ${renderTurnCats(state)}
     <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} cartas</span></div>
     <header class="challenge-heading">
@@ -181,8 +188,8 @@ export function renderGame(state, account) {
       <p class="footer-note">Si algo incomoda, pausen y hablen. No es necesario explicar ni completar un reto.</p>
     </section>
   </section>
-  ${rulesMarkup()}
-  <p class="footer-note">Sesión local: el contenido de los retos se guarda en el almacenamiento del navegador de este dispositivo. Borrar los datos del navegador puede eliminarlo.</p>`;
+  <p class="footer-note">Sesión local: el contenido de los retos se guarda en el almacenamiento del navegador de este dispositivo. Borrar los datos del navegador puede eliminarlo.</p>
+  </div>`;
 }
 
 export function renderFatal(message) {
