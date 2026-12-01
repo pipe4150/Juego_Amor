@@ -139,6 +139,31 @@ function renderChallenge(state) {
     <p class="footer-note">La ruleta propone en orden de turnos. El reto comienza cuando ambas personas lo confirman; «Pausar / salir» permanece disponible durante toda la ronda.</p>`;
 }
 
+function renderTurnCats(state) {
+  const players = [state.accounts[0] || null, state.accounts[1] || null];
+  const activePlayer = state.accounts[state.turnIndex % state.accounts.length];
+
+  return `<div class="turn-cats" role="group" aria-label="Turno de los participantes">
+    ${players.map((player, index) => {
+      const active = player && player.id === activePlayer.id;
+      const avatar = index === 0 ? "cat-male-kimono.svg" : "cat-female-kimono.svg";
+      const role = index === 0 ? "Gato macho" : "Gata hembra";
+      const name = player ? escapeHtml(player.name) : "Perfil pendiente";
+      const status = player ? active ? "Gira ahora" : "Siguiente turno" : "Esperando su perfil";
+      return `<div class="turn-cat${active ? " is-active" : ""}"${active ? ' aria-current="true"' : ""}>
+        <div class="turn-cat-art">
+          <img src="/images/${avatar}" alt="${role} con kimono japonés" width="160" height="180">
+        </div>
+        <div class="turn-cat-info">
+          <span class="turn-cat-role">${role}</span>
+          <strong>${name}</strong>
+          <span class="turn-cat-status">${status}</span>
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
 export function renderGame(state, account) {
   const turn = state.accounts[state.turnIndex % state.accounts.length];
   const available = state.accounts.flatMap(person => getAccountIdeas(state, person, state.level))
@@ -166,6 +191,7 @@ export function renderGame(state, account) {
       ${state.accounts.map(person => renderIdeaList(state, person, state.level)).join('<div class="section-spacer"></div>')}
     </section>
     <aside class="card panel game-panel">
+      ${renderTurnCats(state)}
       <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} disponibles</span></div>
       <h3>La ruleta de ustedes</h3>
       ${renderChallenge(state)}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img">
+  <defs>
+    <pattern id="petals" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M15 3c-7 8-7 12 0 14 7-2 7-6 0-14Zm12 12c-8-7-12-7-14 0 2 7 6 7 14 0ZM15 27c7-8 7-12 0-14-7 2-7 6 0 14ZM3 15c8 7 12 7 14 0-2-7-6-7-14 0Z" fill="#f0d9b7" opacity=".56"/>
+    </pattern>
+  </defs>
+  <circle cx="160" cy="142" r="118" fill="#a12a3d" opacity=".62"/>
+  <path d="M32 175c42-48 83-48 122 0s80 48 134 0M15 197c48-46 93-46 140 0s93 46 150 0" fill="none" stroke="#e8d8ba" stroke-width="7" opacity=".36"/>
+  <ellipse cx="160" cy="374" rx="120" ry="17" fill="#050406" opacity=".65"/>
+  <path d="M65 371c-14-66 5-130 46-155h98c41 25 60 89 46 155l-18 12H83Z" fill="#f0e2c6" stroke="#171216" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m89 228-44 31 25 65 34-17M231 228l44 31-25 65-34-17" fill="#741f32" stroke="#171216" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M45 260h51l13 39H61ZM224 260h51l-16 39h-47Z" fill="url(#petals)"/>
+  <path d="M82 251c-10-46-5-81 19-108l-14-54 48 30h51l48-30-14 54c24 27 29 62 19 108-17 42-49 61-78 61s-61-19-79-61Z" fill="#f6e8cd" stroke="#171216" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m89 115 18 29 16-39M231 115l-18 29-16-39" fill="#b76746" stroke="#171216" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 179c12-17 31-19 45-2M165 177c15-17 34-15 46 3" fill="none" stroke="#171216" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="132" cy="186" rx="7" ry="10" fill="#819362"/>
+  <ellipse cx="191" cy="185" rx="7" ry="10" fill="#819362"/>
+  <path d="m154 204 7 5-7 6-7-6Z" fill="#bb3845"/>
+  <path d="M154 216c-10 14-22 12-28 4m28-4c10 14 22 12 28 4M105 204l-29-8m29 19-33 2m143-13 29-8m-29 19 33 2" fill="none" stroke="#171216" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 274c32-28 61-30 90-5 29-25 58-23 90 5l-20 83H90Z" fill="#7e2235" stroke="#171216" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m129 260 31 36 31-36-14-22h-34Z" fill="#f4e3c4" stroke="#171216" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M91 344h138v29H91Z" fill="#a42c3e" stroke="#171216" stroke-width="7"/>
+  <path d="M91 344h138v29H91Z" fill="url(#petals)"/>
+  <circle cx="160" cy="356" r="9" fill="#e1bd7e" stroke="#171216" stroke-width="4"/>
+  <path d="M96 328c17-11 30-8 42 8m86-8c-17-11-30-8-42 8" fill="none" stroke="#f3d9ac" stroke-width="4" opacity=".8"/>
+  <path d="M123 130c-21-26-5-48 13-35 4-20 25-22 29-1 16-13 33 5 17 24 11 17-6 33-22 19-12 18-33 10-28-11-22 3-29-16-9-24Z" fill="#c13b4c" stroke="#171216" stroke-width="4"/>
+  <circle cx="153" cy="131" r="5" fill="#f3dfc0"/>
+  <path d="M124 375c-10 13-28 13-34 2m106-2c10 13 28 13 34 2" fill="none" stroke="#171216" stroke-width="8" stroke-linecap="round"/>
+</svg>
