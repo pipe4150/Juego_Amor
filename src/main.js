@@ -174,6 +174,20 @@ async function login(event) {
 function handleAction(button) {
   const action = button.dataset.action;
 
+  if (action === "toggle-password") {
+    const input = document.getElementById(button.dataset.target);
+    if (!(input instanceof HTMLInputElement) || !app.contains(input)) {
+      return notify("No se encontró el campo de contraseña.");
+    }
+
+    const isVisible = input.type === "password";
+    input.type = isVisible ? "text" : "password";
+    button.dataset.visible = String(isVisible);
+    button.setAttribute("aria-pressed", String(isVisible));
+    button.setAttribute("aria-label", isVisible ? "Ocultar contraseña" : "Mostrar contraseña");
+    return;
+  }
+
   if (action === "level") {
     if (!LEVELS.includes(button.dataset.level)) return notify("Nivel no reconocido.");
     if (updateState(nextState => { nextState.level = button.dataset.level; })) render();

@@ -31,6 +31,8 @@ La interfaz muestra directamente el fondo ilustrado de la luna, sin una capa osc
 
 Las opciones «Reglas» y «Acuerdos» están en botones desplegables de la esquina superior derecha para mantener despejada la pantalla principal.
 
+El formulario de creación usa campos compactos con iconos y controles para mostrar u ocultar ambas contraseñas; los nombres de campo siguen disponibles para lectores de pantalla.
+
 Los mensajes de cambios deben seguir [las convenciones de commits](../commit-conventions.md).
 
 ## Gestión de retos y sorteo

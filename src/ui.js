@@ -39,19 +39,44 @@ export function renderAuth(state, authBusy) {
 
   return `<div class="auth-view">
     ${infoCornerMarkup()}
-    <section class="card auth-card">
-      <p class="eyebrow">${hasAccounts ? "Acceso en este dispositivo" : "Configuren su espacio"}</p>
-      <h2>${full ? "Entrar al juego" : hasAccounts ? "Crear la segunda cuenta o entrar" : "Crear la primera cuenta"}</h2>
-      <p class="muted">${hasAccounts
+    <section class="card auth-card ${full ? "auth-card--login" : "auth-card--signup"}">
+      <p class="eyebrow auth-eyebrow">${hasAccounts ? "Acceso en este dispositivo" : "Configuren su espacio"}</p>
+      <h2 class="auth-title">${full ? "Entrar al juego" : hasAccounts ? "Crear la segunda cuenta o entrar" : "Crear una cuenta"}</h2>
+      <p class="muted auth-intro">${hasAccounts
         ? "Cada persona utiliza su propio nombre y contraseña. La app permite un máximo de dos cuentas locales."
         : "Creen una cuenta para cada persona. La app almacena un verificador derivado de la contraseña con una sal, no la contraseña en texto legible."}</p>
-      ${!full ? `<form id="create-account-form" class="stack">
-        <label>Nombre de usuario<input name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Por ejemplo, Alex"></label>
-        <label>Contraseña única<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"></label>
-        <label>Repite la contraseña<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
-        <button class="button primary" type="submit" ${authBusy ? "disabled" : ""}>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
+      ${!full ? `<div class="auth-divider" aria-hidden="true"><span>✿</span></div>
+      <form id="create-account-form" class="stack auth-form">
+        <div class="auth-field">
+          <label class="visually-hidden" for="account-name">Nombre de usuario</label>
+          <span class="auth-field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.5 3.2-5.3 7.5-5.3s6.8 1.8 7.5 5.3"></path></svg>
+          </span>
+          <input id="account-name" name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Nombre de usuario">
+        </div>
+        <div class="auth-field">
+          <label class="visually-hidden" for="account-password">Contraseña única</label>
+          <span class="auth-field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          </span>
+          <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Contraseña única">
+          <button class="auth-password-toggle" type="button" data-action="toggle-password" data-target="account-password" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+          </button>
+        </div>
+        <div class="auth-field">
+          <label class="visually-hidden" for="account-confirm">Repite la contraseña</label>
+          <span class="auth-field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          </span>
+          <input id="account-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Repite la contraseña">
+          <button class="auth-password-toggle" type="button" data-action="toggle-password" data-target="account-confirm" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+          </button>
+        </div>
+        <button class="button primary auth-submit" type="submit" ${authBusy ? "disabled" : ""}><span class="auth-submit-icon" aria-hidden="true">⛩</span>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
       </form>` : ""}
-      ${hasAccounts ? `<form id="login-form" class="stack login-form">
+      ${hasAccounts ? `<form id="login-form" class="stack login-form auth-login-form">
         <label>Cuenta<select name="name" autocomplete="username" required>${options}</select></label>
         <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="button ${full ? "primary" : "secondary"}" type="submit" ${authBusy ? "disabled" : ""}>Entrar</button>
