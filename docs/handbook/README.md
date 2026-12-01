@@ -15,7 +15,7 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 
 ## Instalar en el celular
 
-La app se publica como sitio estático en GitHub Pages y puede instalarse como PWA. En Android, abre el sitio con Chrome y selecciona «Instalar app» o «Añadir a pantalla de inicio». En iPhone, ábrelo con Safari, toca «Compartir» y elige «Añadir a pantalla de inicio». La primera visita necesita conexión; luego el service worker guarda los archivos para abrir la app sin conexión.
+La app se publica como sitio estático en GitHub Pages y puede instalarse como PWA. La primera vez, activa GitHub Pages en los ajustes del repositorio: `Settings > Pages > Build and deployment > Source: GitHub Actions`. En Android, abre el sitio con Chrome y selecciona «Instalar app» o «Añadir a pantalla de inicio». En iPhone, ábrelo con Safari, toca «Compartir» y elige «Añadir a pantalla de inicio». La primera visita necesita conexión; luego el service worker guarda los archivos para abrir la app sin conexión.
 
 La instalación conserva los datos en el almacenamiento local de ese navegador y teléfono; no sincroniza con el computador ni con otro celular. El sitio publicado y los retos incluidos en sus archivos son accesibles públicamente; la contraseña local no protege esos archivos.
 
