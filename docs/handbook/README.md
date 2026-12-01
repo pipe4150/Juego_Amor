@@ -1,0 +1,43 @@
+# Handbook
+
+## Alcance
+
+Aplicación web para dos personas adultas, con tres niveles, hasta diez retos por persona y nivel, sorteo, turnos, aceptación explícita, temporizadores y controles de pausa y liberación.
+
+## Inicio local
+
+1. Instala Node.js 20.19+ o 22.12+.
+2. Desde la carpeta del proyecto, ejecuta `npm install`.
+3. Ejecuta `npm run dev` y abre la dirección local indicada por Vite.
+4. Crea una cuenta para cada persona en el mismo navegador y perfil.
+
+`npm run build` genera la versión estática en `dist/`; `npm run preview` permite revisarla localmente.
+
+## Organización del código
+
+- `index.html`: documento y metadatos de entrada.
+- `src/main.js`: estado, eventos, autenticación local y reglas de turno.
+- `src/ui.js`: plantillas de interfaz y codificación de texto dinámico.
+- `src/styles.css`: tema, componentes y diseño responsive.
+- `src/data/starter-challenges.js`: retos iniciales; el contenido futuro vive aquí o se añade desde la interfaz.
+- `src/services/storage.js`: persistencia local y utilidades criptográficas del prototipo.
+- `docs/`: documentación de funcionamiento, errores y soluciones.
+
+## Privacidad y publicación
+
+- La app usa `localStorage` del navegador; no hay servidor, sincronización entre dispositivos ni recuperación de contraseña.
+- La contraseña se deriva con PBKDF2-SHA-256 y una sal aleatoria, pero el inicio de sesión local solo separa el acceso dentro de la interfaz. No es autenticación segura.
+- Los nombres y textos de retos se guardan sin cifrar. Quien tenga acceso al perfil del navegador o a las herramientas de desarrollo podría leerlos o modificarlos.
+- Para un despliegue compartido entre móviles se requiere un proveedor de autenticación y base de datos con reglas de acceso revisadas. No se deben incluir claves administrativas en código cliente.
+- No subas `localStorage`, datos personales, contraseñas ni secretos al repositorio.
+
+## Reglas de seguridad
+
+- Un sorteo propone un reto; no obliga a realizarlo. Ambos lo aceptan antes de iniciar.
+- Cualquiera puede pausar o salir sin consecuencias; la acción detiene la sesión y elimina el marcador de restricción activo.
+- No se permiten retos de apnea ni restricciones de respiración, cuello, circulación o acceso a ayuda.
+- El marcador de cinco rondas nunca impide la liberación inmediata.
+
+## Retos iniciales
+
+La primera cuenta creada recibe las diez propuestas de Bajo y las diez de Medio. El nivel Alto y la segunda cuenta quedan reservados. «Bluejeanear» requiere definición conjunta antes de aceptarse.
