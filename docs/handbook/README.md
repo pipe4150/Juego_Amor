@@ -13,6 +13,12 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 
 `npm run build` genera la versión estática en `dist/`; `npm run preview` permite revisarla localmente.
 
+## Instalar en el celular
+
+La app se publica como sitio estático en GitHub Pages y puede instalarse como PWA. En Android, abre el sitio con Chrome y selecciona «Instalar app» o «Añadir a pantalla de inicio». En iPhone, ábrelo con Safari, toca «Compartir» y elige «Añadir a pantalla de inicio». La primera visita necesita conexión; luego el service worker guarda los archivos para abrir la app sin conexión.
+
+La instalación conserva los datos en el almacenamiento local de ese navegador y teléfono; no sincroniza con el computador ni con otro celular. El sitio publicado y los retos incluidos en sus archivos son accesibles públicamente; la contraseña local no protege esos archivos.
+
 ## Organización del código
 
 - `index.html`: documento y metadatos de entrada.
@@ -22,6 +28,8 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 - `src/data/starter-challenges.js`: retos iniciales; los retos nuevos se añaden directamente en este archivo.
 - `src/services/storage.js`: persistencia local y utilidades criptográficas del prototipo.
 - `src/services/challenges.js`: mezcla retos de todos los niveles para cada sorteo.
+- `public/manifest.webmanifest` y `public/sw.js`: instalación PWA y caché sin conexión.
+- `.github/workflows/deploy-pages.yml`: compilación y publicación automática en GitHub Pages al actualizar `main`.
 - `docs/`: documentación de funcionamiento, errores y soluciones.
 - `public/images/`: ilustraciones de gatos, motivos japoneses y el fondo AVIF de la luna.
 

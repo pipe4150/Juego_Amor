@@ -167,7 +167,7 @@ function renderTurnCats(state) {
       const status = player ? active ? "Gira ahora" : "Siguiente turno" : "Esperando su perfil";
       return `<div class="turn-cat${active ? " is-active" : ""}"${active ? ' aria-current="true"' : ""}>
         <div class="turn-cat-art">
-          <img src="/images/${avatar}" alt="${role} con kimono japonés" width="160" height="180">
+          <img src="${import.meta.env.BASE_URL}images/${avatar}" alt="${role} con kimono japonés" width="160" height="180">
         </div>
         <div class="turn-cat-info">
           <span class="turn-cat-role">${role}</span>

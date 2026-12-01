@@ -308,3 +308,10 @@ try {
   console.error("Error inicializando la app:", error);
   app.innerHTML = renderFatal(error instanceof Error ? error.message : "Error desconocido al leer los datos.");
 }
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+      .catch(error => console.error("No se pudo registrar el modo instalable:", error));
+  });
+}
