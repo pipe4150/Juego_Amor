@@ -1,6 +1,8 @@
 import { LEVELS, STORAGE_KEY } from "../constants.js";
 import { STARTER_CHALLENGES } from "../data/starter-challenges.js";
 
+const STARTER_CHALLENGES_VERSION = 2;
+
 export function createInitialState() {
   return {
     accounts: [],
@@ -25,7 +27,32 @@ function seedFirstAccount(state, accountId) {
       id: `starter-${level.toLowerCase()}-${index + 1}`
     }));
   }
-  state.starterChallengesVersion = 1;
+  state.starterChallengesVersion = STARTER_CHALLENGES_VERSION;
+}
+
+function updateSavedStarterChallenges(state, accountId) {
+  const starterPrefixes = {
+    Bajo: ["starter-low-", "starter-bajo-"],
+    Medio: ["starter-medium-", "starter-medio-"]
+  };
+
+  for (const [level, prefixes] of Object.entries(starterPrefixes)) {
+    const ideas = state.ideas[accountId][level] || [];
+    for (const idea of ideas) {
+      if (typeof idea.id !== "string") continue;
+      const prefix = prefixes.find(value => idea.id.startsWith(value));
+      if (!prefix) continue;
+
+      const index = Number(idea.id.slice(prefix.length)) - 1;
+      const replacement = STARTER_CHALLENGES[level][index];
+      if (!replacement) continue;
+
+      idea.text = replacement.text;
+      idea.minutes = replacement.minutes;
+      if (replacement.restraint) idea.restraint = true;
+      else delete idea.restraint;
+    }
+  }
 }
 
 export function loadState() {
@@ -38,6 +65,7 @@ export function loadState() {
   }
 
   const state = { ...createInitialState(), ...parsed };
+  let migrated = false;
   if (state.accounts.length && state.starterChallengesVersion < 1) {
     const firstAccount = state.accounts[0];
     if (!state.ideas[firstAccount.id]) state.ideas[firstAccount.id] = {};
@@ -55,6 +83,18 @@ export function loadState() {
     }
 
     state.starterChallengesVersion = 1;
+    migrated = true;
+  }
+
+  if (state.accounts.length && state.starterChallengesVersion < STARTER_CHALLENGES_VERSION) {
+    const firstAccount = state.accounts[0];
+    if (!state.ideas[firstAccount.id]) state.ideas[firstAccount.id] = {};
+    updateSavedStarterChallenges(state, firstAccount.id);
+    state.starterChallengesVersion = STARTER_CHALLENGES_VERSION;
+    migrated = true;
+  }
+
+  if (migrated) {
     saveState(state);
   }
 

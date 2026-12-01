@@ -40,4 +40,4 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 
 ## Retos iniciales
 
-La primera cuenta creada recibe las diez propuestas de Bajo y las diez de Medio. El nivel Alto y la segunda cuenta quedan reservados. «Bluejeanear» requiere definición conjunta antes de aceptarse.
+La primera cuenta creada recibe las diez propuestas de Bajo y las diez de Medio. El nivel Alto y la segunda cuenta quedan reservados. Los perfiles existentes actualizan esos retos iniciales al volver a abrir la app; los retos personalizados se conservan. «Bluejeanear» requiere definición conjunta antes de aceptarse. La propuesta que incluía apnea se reemplazó por «beso negro por 10 minutos»; no se incluyen retos de apnea.
