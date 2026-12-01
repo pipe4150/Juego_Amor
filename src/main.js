@@ -107,7 +107,6 @@ async function createAccount(event) {
   }
   if (password.length < 8) return notify("La contraseña debe tener al menos 8 caracteres.");
   if (password !== confirm) return notify("Las contraseñas no coinciden.");
-  if (!values.get("adult")) return notify("Confirmen el acuerdo de seguridad para crear la cuenta.");
 
   authBusy = true;
   render();
