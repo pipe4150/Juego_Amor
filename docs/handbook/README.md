@@ -33,6 +33,8 @@ Las opciones «Reglas» y «Acuerdos» están en botones desplegables de la esqu
 
 El formulario de creación usa campos compactos con iconos y controles para mostrar u ocultar ambas contraseñas; los nombres de campo siguen disponibles para lectores de pantalla.
 
+El panel de creación mantiene visible el paisaje con un fondo azul-negro al 52 % y un desenfoque sutil de 4 px. Los campos usan fondos negros semitransparentes y bordes dorados; «Reglas», «Acuerdos» y el botón de creación comparten detalles carmesí y dorados con estados hover suaves.
+
 Los mensajes de cambios deben seguir [las convenciones de commits](../commit-conventions.md).
 
 ## Gestión de retos y sorteo

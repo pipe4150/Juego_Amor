@@ -102,10 +102,12 @@ button {
   padding: clamp(22px, 5vw, 38px);
 }
 
-.auth-card--signup {
-  border-color: #b98c56;
+.card.auth-card--signup {
+  border-color: #c49a5d;
   border-radius: 18px;
-  background: linear-gradient(150deg, #21181e, #171216);
+  background: rgba(8, 13, 24, .52);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   text-align: center;
 }
 
@@ -185,13 +187,23 @@ button {
   width: 100%;
   min-height: 50px;
   padding: 11px 52px 11px 57px;
-  border: 1px solid #aa8055;
+  border: 1px solid #c39b61;
   border-radius: 999px;
   color: var(--text);
-  background: linear-gradient(180deg, #291a20, #120e14);
+  background: rgba(5, 7, 13, .68);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
   font-size: 14px;
   font-style: italic;
+}
+
+.auth-field input:focus {
+  border-color: #ffe0a2;
+  outline: 2px solid #d3425b99;
+  outline-offset: 2px;
+  background: rgba(5, 7, 13, .78);
+  box-shadow: 0 0 0 3px #d3425b30;
 }
 
 .auth-field input::placeholder {
@@ -266,13 +278,24 @@ button {
   border-color: #efbd67;
   border-radius: 999px;
   background: linear-gradient(135deg, #b92847, #691b31);
+  box-shadow: 0 4px 14px #751a3255;
   font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
   font-size: 15px;
   letter-spacing: .02em;
   text-transform: none;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.auth-submit:hover {
+  border-color: #ffe0a2;
+  background: linear-gradient(135deg, #c63852, #7a2038);
+  box-shadow: 0 7px 18px #751a3266;
+  filter: saturate(1.08);
+  transform: translateY(-2px);
 }
 
 .auth-submit-icon {
+  color: #ffe0a2;
   font-size: 20px;
   line-height: 1;
 }
@@ -312,16 +335,25 @@ button {
   min-height: 38px;
   align-items: center;
   padding: 8px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid #c49a5d;
   border-radius: 4px 12px 4px 12px;
-  color: var(--text);
-  background: #211a1f;
+  color: #ffe4b2;
+  background: linear-gradient(135deg, #7d1d32, #24121b);
+  box-shadow: 0 3px 8px #0007;
   cursor: pointer;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: .04em;
   list-style: none;
   text-transform: uppercase;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.info-disclosure summary:hover {
+  transform: translateY(-1px);
+  border-color: #ffe0a2;
+  background: linear-gradient(135deg, #a62943, #361722);
+  box-shadow: 0 5px 12px #0008;
 }
 
 .info-disclosure summary::-webkit-details-marker {
@@ -334,8 +366,16 @@ button {
 }
 
 .info-disclosure[open] summary {
-  border-color: #c74a61;
-  background: #48202d;
+  border-color: #ffe0a2;
+  background: linear-gradient(135deg, #91233b, #381722);
+}
+
+.info-button-icon {
+  margin-right: 6px;
+  color: #ffe0a2;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 15px;
+  line-height: 1;
 }
 
 .info-popover {

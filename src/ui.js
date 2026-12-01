@@ -14,14 +14,14 @@ function escapeHtml(value) {
 function infoCornerMarkup() {
   return `<nav class="info-corner" aria-label="Información del juego">
     <details class="info-disclosure" name="game-info">
-      <summary>Reglas</summary>
+      <summary><span class="info-button-icon" aria-hidden="true">判</span>Reglas</summary>
       <div class="info-popover">
         <h3>Privacidad y acceso</h3>
         <p>No compartan una contraseña que ya usen en otros servicios. En modo local, la contraseña solo separa el acceso dentro de la interfaz: no cifra los retos ni impide que alguien con acceso a este perfil del navegador los lea. No hay sincronización entre dispositivos.</p>
       </div>
     </details>
     <details class="info-disclosure" name="game-info">
-      <summary>Acuerdos</summary>
+      <summary><span class="info-button-icon" aria-hidden="true">桜</span>Acuerdos</summary>
       <div class="info-popover">
         <h3>Acuerdos antes de jugar</h3>
         <ul><li>La secuencia normal de una restricción requiere cinco rondas completas.</li></ul>
