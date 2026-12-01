@@ -14,10 +14,10 @@ function rulesMarkup() {
   return `<section class="rules" aria-labelledby="rules-title">
     <h3 id="rules-title">Acuerdos antes de jugar</h3>
     <ul>
-      <li>Un reto solo empieza después de que <strong>ambos lo acepten</strong>. Cualquiera puede decir que no, sin explicaciones ni penalización.</li>
+      <li>Un reto empieza únicamente cuando <strong>ambas personas lo confirman</strong>. Cualquiera puede pausar o salir durante la sesión, sin penalización.</li>
       <li>«Pausar / salir» está disponible siempre. Detiene el reloj, cancela el reto y libera cualquier restricción registrada.</li>
       <li>Para cualquier restricción, acuerden antes una señal clara y una forma de liberación rápida. Nunca restrinjan respiración, cuello, circulación ni acceso a ayuda. No se permiten retos de apnea.</li>
-      <li>El marcador de cinco rondas es orientativo: la liberación inmediata siempre tiene prioridad y no hace falta esperar a que termine el contador.</li>
+      <li>La secuencia normal de una restricción requiere cinco rondas completas. La pausa y la liberación inmediata siguen disponibles como medidas de seguridad.</li>
       <li>Este prototipo guarda datos en el navegador de este dispositivo; no los sincroniza ni ofrece seguridad frente a quien tenga acceso a ese perfil.</li>
     </ul>
   </section>`;
@@ -116,9 +116,9 @@ function renderChallenge(state) {
       <p class="drawn-text">${escapeHtml(challenge.text)}</p>
       <div class="idea-meta"><span class="badge">Propuesto por ${escapeHtml(challenge.ownerName)}</span><span class="badge">Turno de ${escapeHtml(turn.name)}</span></div>
       ${challenge.minutes ? `<p class="muted">Duración propuesta: ${challenge.minutes} minutos.</p>` : ""}
-      ${challenge.restraint ? `<p class="notice">Si ambos aceptan, el marcador contará hasta cinco rondas completadas. La liberación inmediata siempre está disponible.</p>` : ""}
+      ${challenge.restraint ? `<p class="notice">La secuencia normal requiere cinco rondas completas. Pausar o liberar la restricción detiene la secuencia de inmediato.</p>` : ""}
       ${!isStarted
-        ? `<div class="consent-list"><p class="muted">Cada persona confirma por separado. Si alguien no acepta, usa «Pausar / salir»; no hay penalización ni obligación.</p>${pending.map(account => `<button class="button secondary" type="button" data-action="accept" data-id="${escapeHtml(account.id)}">Yo, ${escapeHtml(account.name)}, acepto este reto</button>`).join("")}</div>`
+        ? `<div class="consent-list"><p class="muted">Cada persona confirma por separado. El reto empieza después de las dos confirmaciones; «Pausar / salir» permanece disponible.</p>${pending.map(account => `<button class="button secondary" type="button" data-action="accept" data-id="${escapeHtml(account.id)}">Yo, ${escapeHtml(account.name)}, acepto este reto</button>`).join("")}</div>`
         : `<div class="timer" aria-live="off">${challenge.minutes ? formatSeconds(challenge.remainingSeconds) : "A su ritmo"}</div>
           ${challenge.minutes && challenge.remainingSeconds > 0 ? `<p class="muted text-center">El tiempo restante es orientativo; cualquiera puede pausar o salir en cualquier momento.</p>` : ""}
           <button class="button primary full-width" type="button" data-action="complete" ${challenge.minutes && challenge.remainingSeconds > 0 ? "disabled" : ""}>Completar ronda de común acuerdo</button>`}
@@ -136,7 +136,7 @@ function renderChallenge(state) {
     ${ideas.length
       ? `<button class="button primary full-width" type="button" data-action="draw">Girar y proponer un reto</button>`
       : `<div class="empty">${emptyMessage}</div>`}
-    <p class="footer-note">El azar propone; ustedes deciden. No hay cambio de reto automático: si alguien no acepta, pueden parar la sesión sin consecuencias.</p>`;
+    <p class="footer-note">La ruleta propone en orden de turnos. El reto comienza cuando ambas personas lo confirman; «Pausar / salir» permanece disponible durante toda la ronda.</p>`;
 }
 
 export function renderGame(state, account) {
@@ -144,8 +144,8 @@ export function renderGame(state, account) {
   const available = state.accounts.flatMap(person => getAccountIdeas(state, person, state.level))
     .filter(idea => !state.restraint || !idea.restraint).length;
   const restraintPanel = state.restraint
-    ? `<div class="release-state"><strong>Marcador de liberación · ${state.restraint.rounds}/${ROUNDS_TO_RELEASE} rondas</strong><br>Quedan ${Math.max(0, ROUNDS_TO_RELEASE - state.restraint.rounds)} rondas para completar el marcador. La liberación inmediata está disponible.</div>
-       <button class="button danger full-width" type="button" data-action="release">Liberar ahora</button>`
+    ? `<div class="release-state"><strong>Secuencia normal · ${state.restraint.rounds}/${ROUNDS_TO_RELEASE} rondas</strong><br>Quedan ${Math.max(0, ROUNDS_TO_RELEASE - state.restraint.rounds)} rondas para completarla. La liberación de emergencia permanece disponible.</div>
+       <button class="button danger full-width" type="button" data-action="release">Liberación de emergencia</button>`
     : `<p class="muted">No hay ninguna restricción activa.</p>`;
 
   return `<div class="app-head">

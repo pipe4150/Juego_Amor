@@ -33,10 +33,10 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 
 ## Reglas de seguridad
 
-- Un sorteo propone un reto; no obliga a realizarlo. Ambos lo aceptan antes de iniciar.
+- Un reto inicia únicamente después de la confirmación de ambas personas. Cualquiera puede pausar o salir durante la sesión.
 - Cualquiera puede pausar o salir sin consecuencias; la acción detiene la sesión y elimina el marcador de restricción activo.
 - No se permiten retos de apnea ni restricciones de respiración, cuello, circulación o acceso a ayuda.
-- El marcador de cinco rondas nunca impide la liberación inmediata.
+- La secuencia normal de una restricción requiere cinco rondas completas; pausar o liberar de inmediato siempre detiene la secuencia.
 
 ## Retos iniciales
 
