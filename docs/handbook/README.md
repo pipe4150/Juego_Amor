@@ -23,17 +23,17 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 - `src/services/storage.js`: persistencia local y utilidades criptográficas del prototipo.
 - `src/services/challenges.js`: mezcla retos de todos los niveles para cada sorteo.
 - `docs/`: documentación de funcionamiento, errores y soluciones.
-- `public/images/`: ilustraciones SVG originales y motivos decorativos japoneses.
+- `public/images/`: ilustraciones de gatos, motivos japoneses y el fondo AVIF de la luna.
 
 ## Identidad visual y turnos
 
-La interfaz usa olas y sakura sobre fondos oscuros con detalles rojos y marfil, inspirados por las referencias visuales. Las ilustraciones de gatos están dibujadas como SVG originales. La primera cuenta se representa con el gato macho y la segunda con la gata hembra; el perfil cuyo turno está activo se resalta y muestra «Gira ahora». Si todavía no hay una segunda cuenta, su gata aparece como perfil pendiente.
+La interfaz usa el fondo ilustrado de la luna con capas oscuras para conservar la legibilidad, además de detalles rojos y marfil. Las ilustraciones de gatos están dibujadas como SVG originales. La primera cuenta se representa con el gato macho y la segunda con la gata hembra; el perfil cuyo turno está activo se resalta y muestra «Gira ahora». Si todavía no hay una segunda cuenta, su gata aparece como perfil pendiente.
 
 Los mensajes de cambios deben seguir [las convenciones de commits](../commit-conventions.md).
 
 ## Gestión de retos y sorteo
 
-Las listas se mantienen en `src/data/starter-challenges.js`; la interfaz muestra únicamente retos cargados, sin formularios ni espacios vacíos. La ruleta sortea entre Bajo, Medio y Alto y etiqueta cada resultado con su nivel. La pestaña de nivel solo filtra la lista visible; no limita el sorteo.
+Los retos se mantienen en `src/data/starter-challenges.js`; no se muestran listas completas ni formularios durante el juego. La ruleta sortea entre Bajo, Medio y Alto. La interfaz presenta un mazo decorativo y solo revela la carta del reto sorteado, con una etiqueta que indica su nivel.
 
 ## Privacidad y publicación
 

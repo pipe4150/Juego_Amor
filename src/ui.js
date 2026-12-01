@@ -58,28 +58,6 @@ function getAccountIdeas(state, account, level) {
   return (state.ideas[account.id] && state.ideas[account.id][level]) || [];
 }
 
-function renderIdeaList(state, account, level) {
-  const ideas = getAccountIdeas(state, account, level);
-  if (!ideas.length) return "";
-
-  const renderedIdeas = ideas.map(idea => `<li class="idea-item">
-    <div class="idea-text">
-      <span>${escapeHtml(idea.text)}</span>
-      <div class="idea-meta">
-        <span class="badge level-badge level-${level.toLowerCase()}">Nivel ${escapeHtml(level)}</span>
-        <span class="badge">${escapeHtml(account.name)}</span>
-        ${idea.minutes ? `<span class="badge">${idea.minutes} min</span>` : ""}
-        ${idea.restraint ? `<span class="badge">Marcador de 5 rondas</span>` : ""}
-      </div>
-    </div>
-  </li>`).join("");
-
-  return `<section class="participant-ideas">
-    <div class="turn-banner"><strong>${escapeHtml(account.name)}</strong><span class="count">${ideas.length} retos</span></div>
-    <ul class="idea-list">${renderedIdeas}</ul>
-  </section>`;
-}
-
 function formatSeconds(seconds) {
   const minutes = Math.floor(seconds / 60);
   const remainder = seconds % 60;
@@ -119,7 +97,10 @@ function renderChallenge(state) {
       ${challenge.minutes ? `<p class="muted">Duración propuesta: ${challenge.minutes} minutos.</p>` : ""}
       ${challenge.restraint ? `<p class="notice">La secuencia normal requiere cinco rondas completas. Pausar o liberar la restricción detiene la secuencia de inmediato.</p>` : ""}
       ${!isStarted
-        ? `<div class="consent-list"><p class="muted">Cada persona confirma por separado. El reto empieza después de las dos confirmaciones; «Pausar / salir» permanece disponible.</p>${pending.map(account => `<button class="button secondary" type="button" data-action="accept" data-id="${escapeHtml(account.id)}">Yo, ${escapeHtml(account.name)}, acepto este reto</button>`).join("")}</div>`
+        ? `<div class="consent-list">
+            <p class="muted">Cada persona confirma por separado. El reto empieza después de las dos confirmaciones.</p>
+            ${pending.map(account => `<button class="button secondary" type="button" data-action="accept" data-id="${escapeHtml(account.id)}">Yo, ${escapeHtml(account.name)}, acepto este reto</button>`).join("")}
+          </div>`
         : `<div class="timer" aria-live="off">${challenge.minutes ? formatSeconds(challenge.remainingSeconds) : "A su ritmo"}</div>
           ${challenge.minutes && challenge.remainingSeconds > 0 ? `<p class="muted text-center">El tiempo restante es orientativo; cualquiera puede pausar o salir en cualquier momento.</p>` : ""}
           <button class="button primary full-width" type="button" data-action="complete" ${challenge.minutes && challenge.remainingSeconds > 0 ? "disabled" : ""}>Completar ronda de común acuerdo</button>`}
@@ -131,12 +112,15 @@ function renderChallenge(state) {
     ? "No hay retos disponibles para esta ronda."
     : "No hay retos cargados para sortear.";
 
-  return `<div class="wheel" aria-hidden="true">✦</div>
-    <p class="muted text-center">Turno de <strong>${escapeHtml(state.accounts[state.turnIndex % state.accounts.length].name)}</strong> · ${ideas.length} retos mezclados</p>
+  return `<div class="draw-idle">
+    <span class="eyebrow">Mazo de retos mezclados</span>
+    <div class="wheel" aria-hidden="true">✦</div>
+    <p class="muted text-center">${ideas.length} cartas · niveles Bajo, Medio y Alto</p>
     ${ideas.length
-      ? `<button class="button primary full-width" type="button" data-action="draw">Girar y proponer un reto</button>`
+      ? `<button class="button primary full-width" type="button" data-action="draw">Revelar la carta</button>`
       : `<div class="empty">${emptyMessage}</div>`}
-    <p class="footer-note">La ruleta propone en orden de turnos. El reto comienza cuando ambas personas lo confirman; «Pausar / salir» permanece disponible durante toda la ronda.</p>`;
+    <p class="footer-note">La carta sorteada aparece sola. El reto comienza después de que ambas personas confirmen.</p>
+  </div>`;
 }
 
 function renderTurnCats(state) {
@@ -167,6 +151,7 @@ function renderTurnCats(state) {
 export function renderGame(state, account) {
   const turn = state.accounts[state.turnIndex % state.accounts.length];
   const available = getAvailableChallenges(state).length;
+  const hasVisibleCard = Boolean(state.activeChallenge || state.paused);
   const restraintPanel = state.restraint
     ? `<div class="release-state"><strong>Secuencia normal · ${state.restraint.rounds}/${ROUNDS_TO_RELEASE} rondas</strong><br>Quedan ${Math.max(0, ROUNDS_TO_RELEASE - state.restraint.rounds)} rondas para completarla. La liberación de emergencia permanece disponible.</div>
        <button class="button danger full-width" type="button" data-action="release">Liberación de emergencia</button>`
@@ -179,28 +164,23 @@ export function renderGame(state, account) {
       <button class="button secondary" type="button" data-action="logout">Cerrar sesión</button>
     </div>
   </div>
-  <div class="tabs" role="tablist" aria-label="Nivel de intensidad">
-    ${LEVELS.map(level => `<button class="tab" type="button" role="tab" aria-selected="${state.level === level}" data-action="level" data-level="${level}">${level}</button>`).join("")}
-  </div>
-  <div class="dashboard">
-    <section class="card panel">
-      <p class="eyebrow">Retos del nivel ${escapeHtml(state.level.toLowerCase())}</p>
-      <h3>Retos cargados</h3>
-      <p class="muted">La ruleta mezcla los retos de Bajo, Medio y Alto. La etiqueta de cada reto indica su nivel; la lista puede actualizarse directamente en el código.</p>
-      ${state.accounts.map(person => renderIdeaList(state, person, state.level)).join('<div class="section-spacer"></div>')}
-    </section>
-    <aside class="card panel game-panel">
-      ${renderTurnCats(state)}
-      <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} mezclados</span></div>
-      <h3>La ruleta de ustedes</h3>
+  <section class="card panel game-panel">
+    ${renderTurnCats(state)}
+    <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} cartas</span></div>
+    <header class="challenge-heading">
+      <p class="eyebrow">La baraja de ustedes</p>
+      <h3>Una carta por turno</h3>
+      <p class="muted">Cada sorteo mezcla los tres niveles; el sello de la carta indica cuál salió.</p>
+    </header>
+    <div class="challenge-stage ${hasVisibleCard ? "has-card" : "is-deck"}">
       ${renderChallenge(state)}
-      <section class="rules safety-panel" aria-label="Estado de seguridad">
-        <h3>Seguridad y liberación</h3>
-        ${restraintPanel}
-        <p class="footer-note">Si algo incomoda, pausen y hablen. No es necesario explicar ni completar un reto.</p>
-      </section>
-    </aside>
-  </div>
+    </div>
+    <section class="rules safety-panel" aria-label="Estado de seguridad">
+      <h3>Seguridad y liberación</h3>
+      ${restraintPanel}
+      <p class="footer-note">Si algo incomoda, pausen y hablen. No es necesario explicar ni completar un reto.</p>
+    </section>
+  </section>
   ${rulesMarkup()}
   <p class="footer-note">Sesión local: el contenido de los retos se guarda en el almacenamiento del navegador de este dispositivo. Borrar los datos del navegador puede eliminarlo.</p>`;
 }

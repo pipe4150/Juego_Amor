@@ -21,9 +21,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% -20%, #5b2032 0, transparent 48rem),
-    var(--bg);
+  background: var(--bg);
 }
 
 button,
@@ -460,8 +458,9 @@ textarea::placeholder {
 }
 
 .game-panel {
-  position: sticky;
-  top: 16px;
+  position: relative;
+  width: min(100%, 900px);
+  margin: 0 auto;
 }
 
 .wheel {
@@ -637,10 +636,7 @@ body {
   position: relative;
   isolation: isolate;
   overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 50% -20%, #5b2032 0, transparent 48rem),
-    repeating-linear-gradient(118deg, transparent 0 96px, #d3425b08 97px 98px, transparent 99px 145px),
-    var(--bg);
+  background: var(--bg);
 }
 
 body::before,
@@ -653,15 +649,13 @@ body::after {
 body::before {
   content: "";
   inset: 0;
-  opacity: .34;
+  opacity: 1;
   background-image:
-    linear-gradient(180deg, #100d10a8 0%, #100d10d9 55%, #100d10f2 100%),
-    url("/images/japanese-waves.svg"),
-    radial-gradient(#d876871f .8px, transparent .9px);
-  background-position: center, center 24%, top left;
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-size: auto, cover, 6px 6px;
-  mask-image: linear-gradient(115deg, #000 0, transparent 38%, transparent 65%, #000 100%);
+    linear-gradient(180deg, #100d1052 0%, #100d1090 58%, #100d10de 100%),
+    url("/images/moon-background.avif");
+  background-position: center, center 8%;
+  background-repeat: no-repeat;
+  background-size: auto, cover;
 }
 
 body::after {
@@ -721,6 +715,8 @@ body::after {
   overflow: hidden;
   border-color: #653543;
   border-radius: 5px 18px 5px 18px;
+  background: linear-gradient(145deg, #20171ddd, #120f16e8);
+  backdrop-filter: blur(5px);
   box-shadow: 6px 6px 0 #401923, 12px 14px 30px #0008;
 }
 
@@ -933,32 +929,167 @@ textarea {
   background-size: 5px 5px;
 }
 
+.challenge-heading {
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+.challenge-heading h3 {
+  margin: 10px 0 5px;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.challenge-heading .muted {
+  margin: 0;
+  font-size: 13px;
+}
+
+.challenge-stage {
+  position: relative;
+  z-index: 0;
+  width: min(100%, 660px);
+  margin: 28px auto 34px;
+  padding: 14px 0;
+  isolation: isolate;
+}
+
+.challenge-stage::before,
+.challenge-stage::after {
+  position: absolute;
+  z-index: -1;
+  inset: 27px 28px 12px;
+  border: 1px solid #e7bd8780;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, #351a27, #15121b),
+    radial-gradient(#e7bd8726 .8px, transparent .9px);
+  box-shadow: 0 14px 30px #0008;
+  content: "";
+  transform: rotate(-4deg);
+}
+
+.challenge-stage::after {
+  inset: 17px 18px 7px;
+  border-color: #d3425b99;
+  background: linear-gradient(145deg, #501d30, #1b131d);
+  transform: rotate(3deg);
+}
+
+.draw-idle,
+.drawn {
+  position: relative;
+  display: flex;
+  min-height: 370px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 48px);
+  border: 2px solid #e7bd87;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0, #76294080, transparent 60%),
+    linear-gradient(150deg, #1b151feF, #100f17f5);
+  box-shadow: 0 0 0 5px #281722, 0 0 0 6px #b94b60, 0 22px 42px #000b;
+  text-align: center;
+}
+
+.draw-idle::before,
+.drawn::before {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #e7bd874d;
+  border-radius: 11px;
+  content: "";
+  pointer-events: none;
+}
+
+.draw-idle > *,
+.drawn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.draw-idle .eyebrow,
+.drawn .eyebrow {
+  margin: 0 auto;
+}
+
 .wheel {
   position: relative;
-  overflow: hidden;
-  border: 2px solid #d04a62;
+  display: grid;
+  width: 92px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 24px auto 8px;
+  border: 1px solid #f0c67f;
+  border-radius: 50%;
   background:
-    radial-gradient(circle at center, #24151b 0 40%, transparent 41%),
-    repeating-conic-gradient(#4a1b29 0deg 9deg, #24171d 9deg 18deg);
-  box-shadow: 0 0 0 5px #421b27, 0 0 36px #a82f4b30, inset 0 0 28px #0009;
-  text-shadow: 0 0 18px #ff5d7c;
+    radial-gradient(circle at center, #f8d6a8 0 5%, transparent 6%),
+    repeating-conic-gradient(#c44b61 0deg 8deg, #2b1825 8deg 16deg);
+  box-shadow: 0 0 0 5px #35202a, 0 0 22px #d3425b6b, inset 0 0 18px #000b;
+  color: #ffe6ad;
+  font-size: 32px;
+  text-shadow: 0 0 18px #ffcf7e;
 }
 
 .wheel::after {
   position: absolute;
-  inset: 13%;
-  border: 1px solid #e260762e;
+  inset: 11px;
+  border: 1px solid #f0c67f55;
   border-radius: 50%;
   content: "";
 }
 
+.draw-idle .muted {
+  margin: 12px 0 18px;
+}
+
+.draw-idle .button,
+.drawn .button {
+  width: min(100%, 390px);
+  justify-content: center;
+}
+
+.draw-idle .footer-note {
+  max-width: 430px;
+  margin: 16px 0 0;
+}
+
 .drawn {
-  border-left: 4px solid var(--red);
-  border-radius: 4px 13px 4px 13px;
-  background-image:
-    radial-gradient(#d3425b12 .8px, transparent .9px),
-    linear-gradient(145deg, #251920, #1b151a);
-  background-size: 6px 6px, auto;
+  gap: 12px;
+  border-color: #f0ca91;
+  background:
+    radial-gradient(ellipse at 50% 0, #812b4480, transparent 62%),
+    linear-gradient(150deg, #1c151ff2, #0d0e16f7);
+}
+
+.drawn-text {
+  max-width: 520px;
+  margin: 14px auto;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 750;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.drawn .idea-meta {
+  justify-content: center;
+}
+
+.drawn .consent-list {
+  width: 100%;
+  max-width: 390px;
+}
+
+.drawn .consent-list .button {
+  width: 100%;
+}
+
+.drawn .timer {
+  margin: 8px 0;
 }
 
 .timer {
