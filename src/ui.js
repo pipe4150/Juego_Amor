@@ -14,11 +14,11 @@ function rulesMarkup() {
   return `<section class="rules" aria-labelledby="rules-title">
     <h3 id="rules-title">Acuerdos antes de jugar</h3>
     <ul>
-      <li>Un reto empieza únicamente cuando <strong>ambas personas lo confirman</strong>. Cualquiera puede pausar o salir durante la sesión, sin penalización.</li>
-      <li>«Pausar / salir» está disponible siempre. Detiene el reloj, cancela el reto y libera cualquier restricción registrada.</li>
-      <li>Para cualquier restricción, acuerden antes una señal clara y una forma de liberación rápida. Nunca restrinjan respiración, cuello, circulación ni acceso a ayuda. No se permiten retos de apnea.</li>
-      <li>La secuencia normal de una restricción requiere cinco rondas completas. La pausa y la liberación inmediata siguen disponibles como medidas de seguridad.</li>
-      <li>Este prototipo guarda datos en el navegador de este dispositivo; no los sincroniza ni ofrece seguridad frente a quien tenga acceso a ese perfil.</li>
+      
+      
+      
+      <li>La secuencia normal de una restricción requiere cinco rondas completas.</li>
+      
     </ul>
   </section>`;
 }
