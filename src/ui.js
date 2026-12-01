@@ -1,4 +1,5 @@
 import { LEVELS, ROUNDS_TO_RELEASE } from "./constants.js";
+import { getAvailableChallenges } from "./services/challenges.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -59,32 +60,23 @@ function getAccountIdeas(state, account, level) {
 
 function renderIdeaList(state, account, level) {
   const ideas = getAccountIdeas(state, account, level);
-  const renderedIdeas = ideas.map((idea, index) => `<li class="idea-item">
+  if (!ideas.length) return "";
+
+  const renderedIdeas = ideas.map(idea => `<li class="idea-item">
     <div class="idea-text">
       <span>${escapeHtml(idea.text)}</span>
       <div class="idea-meta">
+        <span class="badge level-badge level-${level.toLowerCase()}">Nivel ${escapeHtml(level)}</span>
         <span class="badge">${escapeHtml(account.name)}</span>
         ${idea.minutes ? `<span class="badge">${idea.minutes} min</span>` : ""}
         ${idea.restraint ? `<span class="badge">Marcador de 5 rondas</span>` : ""}
       </div>
     </div>
-    <button class="button secondary small" type="button" data-action="remove-idea" data-account="${escapeHtml(account.id)}" data-index="${index}" aria-label="Eliminar reto de ${escapeHtml(account.name)}">Quitar</button>
-  </li>`).join("") + Array.from({ length: 10 - ideas.length }, (_, index) =>
-    `<li class="idea-slot">Espacio reservado · reto ${ideas.length + index + 1} de 10</li>`
-  ).join("");
+  </li>`).join("");
 
   return `<section class="participant-ideas">
-    <div class="turn-banner"><strong>${escapeHtml(account.name)}</strong><span class="count">${ideas.length} / 10 retos</span></div>
+    <div class="turn-banner"><strong>${escapeHtml(account.name)}</strong><span class="count">${ideas.length} retos</span></div>
     <ul class="idea-list">${renderedIdeas}</ul>
-    ${ideas.length < 10 ? `<form class="idea-form stack" data-account="${escapeHtml(account.id)}">
-      <h3>Añadir un reto</h3>
-      <div class="idea-form-grid">
-        <label class="wide">Reto, con palabras de ustedes<textarea name="text" rows="3" maxlength="240" required placeholder="Escriban una idea que ambos estarían dispuestos a aceptar"></textarea></label>
-        <label>Temporizador (min)<input name="minutes" type="number" min="0" max="120" value="0" inputmode="numeric"><span class="muted">0 = sin reloj</span></label>
-        <label class="check-row align-end"><input name="restraint" type="checkbox"><span>Usa marcador de restricción y cinco rondas</span></label>
-      </div>
-      <button class="button primary" type="submit">Guardar reto (${ideas.length + 1}/10)</button>
-    </form>` : `<div class="empty">Límite alcanzado: cada persona puede guardar 10 retos por nivel.</div>`}
   </section>`;
 }
 
@@ -111,10 +103,19 @@ function renderChallenge(state) {
     const pending = state.accounts.filter(account => !challenge.accepted.includes(account.id));
     const isStarted = challenge.started;
     const turn = state.accounts[state.turnIndex % state.accounts.length];
+    const challengeLevel = LEVELS.includes(challenge.level)
+      ? challenge.level
+      : LEVELS.find(level => state.accounts.some(account =>
+        getAccountIdeas(state, account, level).some(idea => idea.id === challenge.id)
+      )) || "Bajo";
     return `<div class="drawn">
       <span class="eyebrow">${isStarted ? "Reto en curso" : "Propuesta al azar"}</span>
       <p class="drawn-text">${escapeHtml(challenge.text)}</p>
-      <div class="idea-meta"><span class="badge">Propuesto por ${escapeHtml(challenge.ownerName)}</span><span class="badge">Turno de ${escapeHtml(turn.name)}</span></div>
+      <div class="idea-meta">
+        <span class="badge level-badge level-${challengeLevel.toLowerCase()}">Nivel ${escapeHtml(challengeLevel)}</span>
+        <span class="badge">Propuesto por ${escapeHtml(challenge.ownerName)}</span>
+        <span class="badge">Turno de ${escapeHtml(turn.name)}</span>
+      </div>
       ${challenge.minutes ? `<p class="muted">Duración propuesta: ${challenge.minutes} minutos.</p>` : ""}
       ${challenge.restraint ? `<p class="notice">La secuencia normal requiere cinco rondas completas. Pausar o liberar la restricción detiene la secuencia de inmediato.</p>` : ""}
       ${!isStarted
@@ -125,14 +126,13 @@ function renderChallenge(state) {
     </div>`;
   }
 
-  const ideas = state.accounts.flatMap(account => getAccountIdeas(state, account, state.level))
-    .filter(idea => !state.restraint || !idea.restraint);
+  const ideas = getAvailableChallenges(state);
   const emptyMessage = state.restraint
-    ? "No hay ideas sin marcador de restricción para esta ronda. Liberen ahora o añadan ideas sin restricción."
-    : "Para sortear, agreguen primero algunas ideas en este nivel. Solo se sortea entre las ideas guardadas por ambas personas.";
+    ? "No hay retos disponibles para esta ronda."
+    : "No hay retos cargados para sortear.";
 
   return `<div class="wheel" aria-hidden="true">✦</div>
-    <p class="muted text-center">Turno de <strong>${escapeHtml(state.accounts[state.turnIndex % state.accounts.length].name)}</strong> · ${ideas.length} retos disponibles en ${escapeHtml(state.level.toLowerCase())}</p>
+    <p class="muted text-center">Turno de <strong>${escapeHtml(state.accounts[state.turnIndex % state.accounts.length].name)}</strong> · ${ideas.length} retos mezclados</p>
     ${ideas.length
       ? `<button class="button primary full-width" type="button" data-action="draw">Girar y proponer un reto</button>`
       : `<div class="empty">${emptyMessage}</div>`}
@@ -166,8 +166,7 @@ function renderTurnCats(state) {
 
 export function renderGame(state, account) {
   const turn = state.accounts[state.turnIndex % state.accounts.length];
-  const available = state.accounts.flatMap(person => getAccountIdeas(state, person, state.level))
-    .filter(idea => !state.restraint || !idea.restraint).length;
+  const available = getAvailableChallenges(state).length;
   const restraintPanel = state.restraint
     ? `<div class="release-state"><strong>Secuencia normal · ${state.restraint.rounds}/${ROUNDS_TO_RELEASE} rondas</strong><br>Quedan ${Math.max(0, ROUNDS_TO_RELEASE - state.restraint.rounds)} rondas para completarla. La liberación de emergencia permanece disponible.</div>
        <button class="button danger full-width" type="button" data-action="release">Liberación de emergencia</button>`
@@ -186,13 +185,13 @@ export function renderGame(state, account) {
   <div class="dashboard">
     <section class="card panel">
       <p class="eyebrow">Retos del nivel ${escapeHtml(state.level.toLowerCase())}</p>
-      <h3>Hasta 10 retos por persona</h3>
-      <p class="muted">Hay espacio para 10 retos por persona en cada nivel: 20 en Bajo, 20 en Medio y 20 en Alto. Total reservado: 60. Las primeras propuestas se cargan en la primera cuenta; la segunda cuenta y el nivel alto quedan disponibles para completar. Ningún reto empieza sin el sí explícito de ambos.</p>
+      <h3>Retos cargados</h3>
+      <p class="muted">La ruleta mezcla los retos de Bajo, Medio y Alto. La etiqueta de cada reto indica su nivel; la lista puede actualizarse directamente en el código.</p>
       ${state.accounts.map(person => renderIdeaList(state, person, state.level)).join('<div class="section-spacer"></div>')}
     </section>
     <aside class="card panel game-panel">
       ${renderTurnCats(state)}
-      <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} disponibles</span></div>
+      <div class="turn-banner"><strong>Turno de ${escapeHtml(turn.name)}</strong><span class="count">${available} mezclados</span></div>
       <h3>La ruleta de ustedes</h3>
       ${renderChallenge(state)}
       <section class="rules safety-panel" aria-label="Estado de seguridad">

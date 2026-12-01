@@ -30,6 +30,7 @@ La app funciona localmente en un solo navegador. Sus cuentas son una pantalla de
 - `src/ui.js`: representación de pantallas y componentes.
 - `src/data/`: niveles y retos iniciales.
 - `src/services/storage.js`: almacenamiento local y derivación de contraseñas.
+- `src/services/challenges.js`: mezcla y filtrado de retos para la ruleta.
 - `src/styles.css`: diseño responsive.
 - `public/images/`: ilustraciones originales de gatos y motivos japoneses.
 - `docs/`: handbook, registro de errores y soluciones.

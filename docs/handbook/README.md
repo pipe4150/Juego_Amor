@@ -19,8 +19,9 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 - `src/main.js`: estado, eventos, autenticación local y reglas de turno.
 - `src/ui.js`: plantillas de interfaz y codificación de texto dinámico.
 - `src/styles.css`: tema, componentes y diseño responsive.
-- `src/data/starter-challenges.js`: retos iniciales; el contenido futuro vive aquí o se añade desde la interfaz.
+- `src/data/starter-challenges.js`: retos iniciales; los retos nuevos se añaden directamente en este archivo.
 - `src/services/storage.js`: persistencia local y utilidades criptográficas del prototipo.
+- `src/services/challenges.js`: mezcla retos de todos los niveles para cada sorteo.
 - `docs/`: documentación de funcionamiento, errores y soluciones.
 - `public/images/`: ilustraciones SVG originales y motivos decorativos japoneses.
 
@@ -29,6 +30,10 @@ Aplicación web para dos personas adultas, con tres niveles, hasta diez retos po
 La interfaz usa olas y sakura sobre fondos oscuros con detalles rojos y marfil, inspirados por las referencias visuales. Las ilustraciones de gatos están dibujadas como SVG originales. La primera cuenta se representa con el gato macho y la segunda con la gata hembra; el perfil cuyo turno está activo se resalta y muestra «Gira ahora». Si todavía no hay una segunda cuenta, su gata aparece como perfil pendiente.
 
 Los mensajes de cambios deben seguir [las convenciones de commits](../commit-conventions.md).
+
+## Gestión de retos y sorteo
+
+Las listas se mantienen en `src/data/starter-challenges.js`; la interfaz muestra únicamente retos cargados, sin formularios ni espacios vacíos. La ruleta sortea entre Bajo, Medio y Alto y etiqueta cada resultado con su nivel. La pestaña de nivel solo filtra la lista visible; no limita el sorteo.
 
 ## Privacidad y publicación
 

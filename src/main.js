@@ -8,6 +8,7 @@ import {
   loadState,
   saveState
 } from "./services/storage.js";
+import { getAvailableChallenges } from "./services/challenges.js";
 import { renderAuth, renderFatal, renderGame } from "./ui.js";
 import "./styles.css";
 
@@ -87,12 +88,6 @@ function render() {
 
   app.innerHTML = renderGame(state, account);
   if (state.activeChallenge && state.activeChallenge.started) startTimer();
-}
-
-function getAccountIdeas(stateData, accountId, level) {
-  if (!stateData.ideas[accountId]) stateData.ideas[accountId] = {};
-  if (!stateData.ideas[accountId][level]) stateData.ideas[accountId][level] = [];
-  return stateData.ideas[accountId][level];
 }
 
 async function createAccount(event) {
@@ -176,36 +171,6 @@ async function login(event) {
   }
 }
 
-function addIdea(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const accountId = form.dataset.account;
-  const values = new FormData(form);
-  const text = String(values.get("text") || "").trim();
-  const minutes = Number(values.get("minutes") || 0);
-
-  if (!state.accounts.some(account => account.id === accountId)) {
-    return notify("No se encontró la cuenta propietaria de este reto.");
-  }
-  if (!text || text.length > 240) return notify("Escriban un reto de hasta 240 caracteres.");
-  if (!Number.isInteger(minutes) || minutes < 0 || minutes > 120) {
-    return notify("El temporizador debe ser de 0 a 120 minutos.");
-  }
-  if (getAccountIdeas(state, accountId, state.level).length >= 10) {
-    return notify("Cada persona tiene un máximo de 10 retos por nivel.");
-  }
-
-  const saved = updateState(nextState => {
-    getAccountIdeas(nextState, accountId, nextState.level).push({
-      id: createId("challenge"),
-      text,
-      minutes,
-      restraint: values.has("restraint")
-    });
-  });
-  if (saved) render();
-}
-
 function handleAction(button) {
   const action = button.dataset.action;
 
@@ -215,31 +180,18 @@ function handleAction(button) {
     return;
   }
 
-  if (action === "remove-idea") {
-    const accountId = button.dataset.account;
-    const index = Number(button.dataset.index);
-    if (accountId !== currentAccountId) return notify("Solo la persona propietaria puede quitar este reto.");
-    const ideas = getAccountIdeas(state, accountId, state.level);
-    if (!Number.isInteger(index) || index < 0 || index >= ideas.length) return notify("No se encontró ese reto.");
-    if (updateState(nextState => getAccountIdeas(nextState, accountId, nextState.level).splice(index, 1))) render();
-    return;
-  }
-
   if (action === "draw") {
     if (state.activeChallenge || state.paused) return notify("Terminen o pausen primero la ronda actual.");
-    const ideas = state.accounts.flatMap(account => getAccountIdeas(state, account.id, state.level))
-      .filter(idea => !state.restraint || !idea.restraint);
-    if (!ideas.length) return notify("Añadan un reto para este nivel antes de sortear.");
+    const ideas = getAvailableChallenges(state);
+    if (!ideas.length) return notify("No hay retos disponibles para sortear.");
 
     const idea = chooseRandom(ideas);
-    const owner = state.accounts.find(account =>
-      getAccountIdeas(state, account.id, state.level).some(item => item.id === idea.id)
-    );
     if (updateState(nextState => {
       nextState.activeChallenge = {
         id: idea.id,
         text: idea.text,
-        ownerName: owner ? owner.name : "Participante",
+        ownerName: idea.ownerName,
+        level: idea.level,
         minutes: idea.minutes,
         restraint: idea.restraint,
         accepted: [],
@@ -328,7 +280,6 @@ app.addEventListener("submit", event => {
   const form = event.target;
   if (form.id === "create-account-form") void createAccount(event);
   else if (form.id === "login-form") void login(event);
-  else if (form.matches("form[data-account]")) addIdea(event);
 });
 
 app.addEventListener("click", event => {
