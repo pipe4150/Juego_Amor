@@ -613,3 +613,270 @@ textarea::placeholder {
     transition-duration: .01ms !important;
   }
 }
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% -20%, #5b2032 0, transparent 48rem),
+    repeating-linear-gradient(118deg, transparent 0 96px, #d3425b08 97px 98px, transparent 99px 145px),
+    var(--bg);
+}
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  inset: 0;
+  opacity: .16;
+  background-image: radial-gradient(#d876871f .8px, transparent .9px);
+  background-size: 6px 6px;
+  mask-image: linear-gradient(115deg, #000 0, transparent 38%, transparent 65%, #000 100%);
+}
+
+body::after {
+  content: "愛";
+  top: 16vh;
+  right: max(2vw, calc((100vw - 1200px) / 2));
+  color: #d3425b;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(110px, 22vw, 310px);
+  line-height: 1;
+  opacity: .045;
+  transform: rotate(9deg);
+  writing-mode: vertical-rl;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  position: relative;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #612d3a;
+}
+
+.topbar::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 30%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red));
+  content: "";
+  transform: skewX(-35deg);
+}
+
+.brand-mark {
+  border-radius: 5px 15px 5px 15px;
+  box-shadow: 3px 3px 0 #721e30;
+  transform: rotate(-5deg);
+}
+
+.brand h1 {
+  text-shadow: 2px 2px 0 #78263a;
+}
+
+.local-tag {
+  border-radius: 4px 12px 4px 12px;
+  background: #171216bd;
+  letter-spacing: .06em;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #653543;
+  border-radius: 5px 18px 5px 18px;
+  box-shadow: 6px 6px 0 #401923, 12px 14px 30px #0008;
+}
+
+.card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: radial-gradient(#e460771c .8px, transparent .9px);
+  background-size: 6px 6px;
+  content: "";
+  opacity: .48;
+  pointer-events: none;
+  mask-image: linear-gradient(135deg, #000 0, transparent 36%);
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 8px;
+  border-left: 3px solid #ff7189;
+  background: #481b28;
+  text-shadow: 1px 1px 0 #741d30;
+}
+
+h2 {
+  position: relative;
+  padding-left: 15px;
+  text-shadow: 2px 2px 0 #3f1c25;
+}
+
+h2::before {
+  position: absolute;
+  top: .18em;
+  bottom: .12em;
+  left: 0;
+  width: 5px;
+  background: linear-gradient(#ff8296, #a32640);
+  content: "";
+  transform: skew(-13deg);
+}
+
+.notice {
+  border-left: 3px solid #d59a55;
+  border-radius: 3px 12px 3px 12px;
+  background-image: radial-gradient(#e7bd8717 .7px, transparent .8px);
+  background-size: 5px 5px;
+}
+
+input,
+select,
+textarea {
+  border-radius: 4px 11px 4px 11px;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px 13px 4px 13px;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.button.primary {
+  background-image:
+    repeating-linear-gradient(120deg, transparent 0 17px, #ffffff0b 18px 19px, transparent 20px 29px),
+    linear-gradient(135deg, #bb304a, #81263d);
+  box-shadow: 3px 3px 0 #541d2a;
+}
+
+.button.danger {
+  background-image: repeating-linear-gradient(135deg, #ffffff08 0 2px, transparent 2px 9px);
+}
+
+.button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.rules {
+  border-color: #643440;
+  border-left: 4px solid var(--red);
+  border-radius: 4px 14px 4px 14px;
+  background-image:
+    radial-gradient(#d3425b12 .8px, transparent .9px),
+    linear-gradient(145deg, #1d171b, #151115);
+  background-size: 6px 6px, auto;
+}
+
+.rules li::marker {
+  color: #ec657b;
+}
+
+.tab {
+  border-radius: 4px 12px 4px 12px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.tab[aria-selected="true"] {
+  box-shadow: 3px 3px 0 #6b2535;
+}
+
+.turn-banner {
+  border-radius: 4px 13px 4px 13px;
+  box-shadow: 3px 3px 0 #54202c;
+}
+
+.idea-item {
+  border-radius: 3px 12px 3px 12px;
+  transition: border-color .16s ease, transform .16s ease, background .16s ease;
+}
+
+.idea-item:hover {
+  transform: translateX(3px);
+  border-color: #8e3b4e;
+  background: #20171c;
+}
+
+.idea-slot {
+  border-radius: 3px 10px 3px 10px;
+  background-image: radial-gradient(#d3425b0c .7px, transparent .8px);
+  background-size: 5px 5px;
+}
+
+.wheel {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #d04a62;
+  background:
+    radial-gradient(circle at center, #24151b 0 40%, transparent 41%),
+    repeating-conic-gradient(#4a1b29 0deg 9deg, #24171d 9deg 18deg);
+  box-shadow: 0 0 0 5px #421b27, 0 0 36px #a82f4b30, inset 0 0 28px #0009;
+  text-shadow: 0 0 18px #ff5d7c;
+}
+
+.wheel::after {
+  position: absolute;
+  inset: 13%;
+  border: 1px solid #e260762e;
+  border-radius: 50%;
+  content: "";
+}
+
+.drawn {
+  border-left: 4px solid var(--red);
+  border-radius: 4px 13px 4px 13px;
+  background-image:
+    radial-gradient(#d3425b12 .8px, transparent .9px),
+    linear-gradient(145deg, #251920, #1b151a);
+  background-size: 6px 6px, auto;
+}
+
+.timer {
+  text-shadow: 0 0 22px #d3425b66;
+}
+
+.release-state {
+  border-radius: 4px 12px 4px 12px;
+}
+
+.toast {
+  border-radius: 4px 13px 4px 13px;
+  border-left: 4px solid #ff8296;
+}
+
+@media (max-width: 460px) {
+  .topbar {
+    padding-bottom: 14px;
+  }
+
+  .card {
+    border-radius: 4px 13px 4px 13px;
+    box-shadow: 4px 4px 0 #401923, 8px 10px 22px #0008;
+  }
+
+  .local-tag {
+    padding: 7px 8px;
+  }
+}
