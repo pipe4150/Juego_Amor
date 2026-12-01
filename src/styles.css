@@ -1398,3 +1398,361 @@ textarea {
     font-size: 12px;
   }
 }
+
+.auth-view {
+  width: min(100%, 840px);
+}
+
+.lobby-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 48px;
+  padding: clamp(26px, 5vw, 46px) clamp(20px, 6vw, 64px);
+  border: 1px solid #68404b;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0, #9b314329, transparent 62%),
+    linear-gradient(145deg, #21181eb8, #151116ad);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lobby-spark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin: 0 auto 15px;
+  border: 1px solid #c49a5d;
+  border-radius: 50%;
+  color: #ffe0a2;
+  background: #35202a;
+  box-shadow: 0 0 28px #d3425b30;
+}
+
+.lobby-hero .eyebrow {
+  margin: 0;
+  color: #e7bd87;
+}
+
+.lobby-hero h2 {
+  margin: 10px 0;
+  padding-left: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.lobby-hero h2::before {
+  display: none;
+}
+
+.lobby-copy {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #dbcbd1;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: clamp(15px, 2.4vw, 18px);
+  line-height: 1.7;
+}
+
+.lobby-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 8px 13px;
+  border: 1px solid #61414a;
+  border-radius: 99px;
+  color: #f0c4cd;
+  background: #25182099;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  font-size: 12px;
+}
+
+.lobby-private span {
+  color: #ff8296;
+}
+
+.lobby-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.lobby-section {
+  min-width: 0;
+  border: 1px solid #49313a;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #21191fa6, #171216a6);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 8px 20px #0004;
+}
+
+.lobby-section[open] {
+  grid-column: 1 / -1;
+  border-color: #82515d;
+}
+
+.lobby-section summary {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lobby-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.lobby-section summary:focus-visible {
+  outline: 2px solid #ff8196;
+  outline-offset: 3px;
+}
+
+.lobby-section-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #704652;
+  border-radius: 50%;
+  color: #e7bd87;
+  background: #2b1b22;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lobby-section-label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.lobby-section-label strong {
+  color: #f5edf0;
+  font-size: 14px;
+}
+
+.lobby-section-label small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobby-chevron {
+  margin-left: auto;
+  color: #e7bd87;
+  font-size: 22px;
+  font-weight: 300;
+  transition: transform .18s ease;
+}
+
+.lobby-section[open] .lobby-chevron {
+  transform: rotate(45deg);
+}
+
+.lobby-content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 22px 22px;
+}
+
+.lobby-content h3 {
+  margin: 2px 0 8px;
+  color: #f4d8de;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 20px;
+}
+
+.lobby-content p {
+  margin: 8px 0 14px;
+  font-size: 13px;
+}
+
+.lobby-content ul {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: #d7c6cd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lobby-content li::marker {
+  color: #e7bd87;
+}
+
+.lobby-content .auth-form {
+  max-width: 460px;
+  margin: 18px 0 0;
+  gap: 12px;
+}
+
+.lobby-content .auth-login-form {
+  max-width: 460px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #49313a;
+}
+
+.lobby-content label {
+  font-size: 12px;
+}
+
+.lobby-content input,
+.lobby-content select {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.lobby-entry-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.lobby-entry-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #49313a;
+  border-radius: 10px;
+  color: #d7c6cd;
+  background: #171216;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lobby-entry-list li::marker {
+  content: "";
+}
+
+.lobby-entry-list li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lobby-entry-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lobby-entry-form input {
+  min-width: 0;
+  margin: 0;
+}
+
+.lobby-entry-form .button {
+  min-height: 44px;
+}
+
+.lobby-entry-remove {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #624350;
+  border-radius: 50%;
+  color: #e6a8b4;
+  background: #251820;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.lobby-entry-remove:hover {
+  border-color: #d45b72;
+  color: #fff;
+  background: #48212e;
+}
+
+.lobby-password-field {
+  position: relative;
+  display: block;
+}
+
+.lobby-password-field input {
+  padding-right: 52px;
+}
+
+.lobby-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  color: #e6c997;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lobby-password-toggle:hover,
+.lobby-password-toggle[data-visible="true"] {
+  color: #fff0d2;
+  background: #48212e;
+}
+
+.lobby-password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 640px) {
+  .lobby-sections {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .lobby-section[open] {
+    grid-column: auto;
+  }
+
+  .lobby-section summary {
+    min-height: 70px;
+    padding: 11px 13px;
+  }
+
+  .lobby-content {
+    padding: 0 16px 18px;
+  }
+}
+
+@media (max-width: 460px) {
+  .lobby-hero {
+    margin-bottom: 36px;
+    padding: 25px 17px;
+    border-radius: 16px;
+  }
+
+  .lobby-private {
+    margin-top: 16px;
+    font-size: 11px;
+  }
+}

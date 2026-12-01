@@ -7,6 +7,8 @@ export function createInitialState() {
   return {
     accounts: [],
     ideas: {},
+    agreements: [],
+    rules: [],
     level: "Bajo",
     turnIndex: 0,
     activeChallenge: null,

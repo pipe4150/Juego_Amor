@@ -75,7 +75,13 @@ function startTimer() {
 function render() {
   if (!state.accounts.length || !currentAccountId) {
     stopTimer();
+    const openSection = app.querySelector(".lobby-section[open]")?.dataset.section;
     app.innerHTML = renderAuth(state, authBusy);
+    if (openSection) {
+      const section = Array.from(app.querySelectorAll(".lobby-section"))
+        .find(item => item.dataset.section === openSection);
+      if (section) section.open = true;
+    }
     return;
   }
 
@@ -170,8 +176,56 @@ async function login(event) {
   }
 }
 
+function addLobbyEntry(event) {
+  event.preventDefault();
+  const form = event.target;
+  const list = form.dataset.lobbyList;
+  if (list !== "agreements" && list !== "rules") {
+    return notify("No se pudo identificar la sección.");
+  }
+
+  const input = form.elements.namedItem("entry");
+  if (!(input instanceof HTMLInputElement)) {
+    return notify("No se encontró el campo para añadir contenido.");
+  }
+
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    return notify("Escribe un elemento antes de agregarlo.");
+  }
+  if (!Array.isArray(state[list])) {
+    return notify("No se pudo cargar el contenido de esta sección.");
+  }
+
+  if (updateState(nextState => { nextState[list].push(text); })) {
+    render();
+    const nextInput = app.querySelector(`#lobby-${list}`);
+    if (nextInput instanceof HTMLInputElement) nextInput.focus();
+  }
+}
+
+function removeLobbyEntry(button) {
+  const list = button.dataset.list;
+  const index = Number(button.dataset.index);
+  if ((list !== "agreements" && list !== "rules") ||
+      !Array.isArray(state[list]) ||
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= state[list].length) {
+    return notify("No se pudo quitar ese elemento.");
+  }
+
+  if (updateState(nextState => { nextState[list].splice(index, 1); })) render();
+}
+
 function handleAction(button) {
   const action = button.dataset.action;
+
+  if (action === "remove-lobby-entry") {
+    removeLobbyEntry(button);
+    return;
+  }
 
   if (action === "toggle-password") {
     const input = document.getElementById(button.dataset.target);
@@ -293,6 +347,7 @@ app.addEventListener("submit", event => {
   const form = event.target;
   if (form.id === "create-account-form") void createAccount(event);
   else if (form.id === "login-form") void login(event);
+  else if (form instanceof HTMLFormElement && form.dataset.lobbyList) addLobbyEntry(event);
 });
 
 app.addEventListener("click", event => {
