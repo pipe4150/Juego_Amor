@@ -99,7 +99,8 @@ async function createAccount(event) {
   event.preventDefault();
   if (authBusy) return;
 
-  const values = new FormData(event.currentTarget);
+  const form = event.target;
+  const values = new FormData(form);
   const name = String(values.get("name") || "").trim();
   const password = String(values.get("password") || "");
   const confirm = String(values.get("confirm") || "");
@@ -150,7 +151,8 @@ async function login(event) {
   event.preventDefault();
   if (authBusy) return;
 
-  const values = new FormData(event.currentTarget);
+  const form = event.target;
+  const values = new FormData(form);
   const name = String(values.get("name") || "");
   const password = String(values.get("password") || "");
   const account = state.accounts.find(item => item.name === name);
