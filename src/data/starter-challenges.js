@@ -22,5 +22,17 @@ export const STARTER_CHALLENGES = Object.freeze({
     { text: "cupon de hacer lo que tú quieras", minutes: 0 },
     { text: "te pones vibrador zona delantera", minutes: 0 },
     { text: "le tapas los ojos", minutes: 0 }
+  ]),
+  Alto: Object.freeze([
+    { text: "le tapas la boca con lo que quieras", minutes: 20 },
+    { text: "le pones un juguete anal.", minutes: 20 },
+    { text: "te amarra las piernas", minutes: 20 },
+    { text: "le haces orinar", minutes: 0 },
+    { text: "Te masturba con ambas manos, adelante y atrás", minutes: 10 },
+    { text: "haces garganta profuda con apnea (ambos)", minutes: 10 },
+    { text: "te vienes en su cara", minutes: 0 },
+    { text: "te amarra a una silla (perrito)", minutes: 15 },
+    { text: "te venda los ojos,te tapa la boca, te amarra brazos y piernas y te masturba con la boca", minutes: 15 },
+    { text: "se masturban mutuamente(gana el que haga venir u orinar al otro)", minutes: 0 }
   ])
 });

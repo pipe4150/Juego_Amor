@@ -1,7 +1,7 @@
 import { LEVELS, STORAGE_KEY } from "../constants.js";
 import { STARTER_CHALLENGES } from "../data/starter-challenges.js";
 
-const STARTER_CHALLENGES_VERSION = 2;
+const STARTER_CHALLENGES_VERSION = 3;
 
 export function createInitialState() {
   return {
@@ -23,7 +23,6 @@ function seedFirstAccount(state, accountId) {
   if (!state.ideas[accountId]) state.ideas[accountId] = {};
   for (const level of LEVELS) {
     if (!state.ideas[accountId][level]) state.ideas[accountId][level] = [];
-    if (level === "Alto") continue;
     state.ideas[accountId][level] = STARTER_CHALLENGES[level].map((challenge, index) => ({
       ...challenge,
       id: `starter-${level.toLowerCase()}-${index + 1}`
@@ -35,7 +34,8 @@ function seedFirstAccount(state, accountId) {
 function updateSavedStarterChallenges(state, accountId) {
   const starterPrefixes = {
     Bajo: ["starter-low-", "starter-bajo-"],
-    Medio: ["starter-medium-", "starter-medio-"]
+    Medio: ["starter-medium-", "starter-medio-"],
+    Alto: ["starter-high-", "starter-alto-"]
   };
 
   for (const [level, prefixes] of Object.entries(starterPrefixes)) {
@@ -92,6 +92,13 @@ export function loadState() {
     const firstAccount = state.accounts[0];
     if (!state.ideas[firstAccount.id]) state.ideas[firstAccount.id] = {};
     updateSavedStarterChallenges(state, firstAccount.id);
+    const highIdeas = state.ideas[firstAccount.id].Alto || [];
+    const existingHighStarterIds = new Set(highIdeas.map(idea => idea.id));
+    const missingHighChallenges = STARTER_CHALLENGES.Alto
+      .map((challenge, index) => ({ ...challenge, id: `starter-alto-${index + 1}` }))
+      .filter(challenge => !existingHighStarterIds.has(challenge.id))
+      .slice(0, Math.max(0, 10 - highIdeas.length));
+    state.ideas[firstAccount.id].Alto = [...highIdeas, ...missingHighChallenges];
     state.starterChallengesVersion = STARTER_CHALLENGES_VERSION;
     migrated = true;
   }
