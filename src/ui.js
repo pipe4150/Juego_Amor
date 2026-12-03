@@ -27,6 +27,68 @@ function renderLobbyList(state, list, label) {
     </form>`;
 }
 
+const PROFILE_CHOICES = [
+
+
+    { title: "Él", description: "Gato negro · macho", image: "cat-male-kimono-new.webp" },
+  { title: "Ella", description: "Gata blanca · hembra", image: "cat-female-kimono-new.webp" }
+
+];
+
+function getProfileAccount(state, profileIndex) {
+  return state.accounts.find((account, index) => {
+    const assignedIndex = account.profileIndex === 0 || account.profileIndex === 1
+      ? account.profileIndex
+      : index;
+    return assignedIndex === profileIndex;
+  }) || null;
+}
+
+function renderProfileChoices(state, selectedProfileIndex) {
+  return `<section class="profile-picker" aria-label="Perfiles">
+    <div class="profile-choices">
+      ${PROFILE_CHOICES.map((profile, index) => {
+        const account = getProfileAccount(state, index);
+        return `<button class="profile-choice${selectedProfileIndex === index ? " is-selected" : ""}" type="button" data-action="select-profile" data-profile-index="${index}" aria-pressed="${selectedProfileIndex === index}">
+          <img src="${import.meta.env.BASE_URL}images/${profile.image}" alt="" width="320" height="400">
+          <span class="profile-choice-title">${profile.title}</span>
+          <span class="profile-choice-description">${profile.description}</span>
+          ${account ? `<span class="profile-choice-account">${escapeHtml(account.name)}</span>` : ""}
+        </button>`;
+      }).join("")}
+    </div>
+  </section>`;
+}
+
+function renderProfileForm(state, authBusy, selectedProfileIndex) {
+  if (selectedProfileIndex !== 0 && selectedProfileIndex !== 1) return "";
+
+  const profile = PROFILE_CHOICES[selectedProfileIndex];
+  const account = getProfileAccount(state, selectedProfileIndex);
+  const formMarkup = account
+    ? `<form id="login-form" class="stack profile-access-form">
+        <input type="hidden" name="name" value="${escapeHtml(account.name)}">
+        <label>Contraseña<input id="profile-password" name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary full-width" type="submit" ${authBusy ? "disabled" : ""}>Entrar</button>
+      </form>`
+    : state.accounts.length < 2
+      ? `<form id="create-account-form" class="stack auth-form">
+          <label>Nombre de usuario<input id="account-name" name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Nombre de usuario"></label>
+          <label>Contraseña única<span class="lobby-password-field"><input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"><button class="lobby-password-toggle" type="button" data-action="toggle-password" data-target="account-password" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button></span></label>
+          <label>Repite la contraseña<span class="lobby-password-field"><input id="account-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Repite la contraseña"><button class="lobby-password-toggle" type="button" data-action="toggle-password" data-target="account-confirm" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button></span></label>
+          <button class="button primary auth-submit" type="submit" ${authBusy ? "disabled" : ""}>Crear cuenta</button>
+        </form>`
+      : `<p class="notice">Ya hay dos perfiles registrados en este dispositivo.</p>`;
+
+  return `<section class="card profile-form" aria-labelledby="profile-form-title">
+    <header class="profile-form-heading">
+      <h3 id="profile-form-title">${account ? `Entrar como ${profile.title.toLowerCase()}` : `Crear perfil para ${profile.title.toLowerCase()}`}</h3>
+      <button class="button secondary small" type="button" data-action="clear-profile">Elegir otro gato</button>
+    </header>
+    ${formMarkup}
+  </section>`;
+}
+
 function infoCornerMarkup() {
   return `<nav class="info-corner" aria-label="Información del juego">
     <details class="info-disclosure" name="game-info">
@@ -46,13 +108,7 @@ function infoCornerMarkup() {
   </nav>`;
 }
 
-export function renderAuth(state, authBusy) {
-  const hasAccounts = state.accounts.length > 0;
-  const full = state.accounts.length >= 2;
-  const options = state.accounts.map(account =>
-    `<option value="${escapeHtml(account.name)}">${escapeHtml(account.name)}</option>`
-  ).join("");
-
+export function renderAuth(state, authBusy, selectedProfileIndex) {
   return `<div class="auth-view">
     <section class="lobby-hero" aria-labelledby="lobby-title">
       <span class="lobby-spark" aria-hidden="true">✦</span>
@@ -61,33 +117,9 @@ export function renderAuth(state, authBusy) {
       <p class="lobby-private">Cada paso se elige en pareja.</p>
     </section>
     <div class="lobby-sections">
-      <details class="lobby-section" name="lobby-sections" data-section="register">
-        <summary>
-          <span class="lobby-section-icon" aria-hidden="true">01</span>
-          <span class="lobby-section-label"><strong>Registrar</strong></span>
-          <span class="lobby-chevron" aria-hidden="true">+</span>
-        </summary>
-        <div class="lobby-content">
-          <h3>${full ? "Entrar al juego" : hasAccounts ? "Crear la segunda cuenta o entrar" : "Crear sus cuentas"}</h3>
-          <p class="muted">${hasAccounts
-            ? "Cada persona usa su propio nombre y contraseña. Se permiten dos cuentas en este dispositivo."
-            : "Creen una cuenta para cada persona y mantengan sus contraseñas privadas."}</p>
-          ${!full ? `<form id="create-account-form" class="stack auth-form">
-            <label>Nombre de usuario<input id="account-name" name="name" autocomplete="username" minlength="2" maxlength="24" required placeholder="Nombre de usuario"></label>
-            <label>Contraseña única<span class="lobby-password-field"><input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Al menos 8 caracteres"><button class="lobby-password-toggle" type="button" data-action="toggle-password" data-target="account-password" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button></span></label>
-            <label>Repite la contraseña<span class="lobby-password-field"><input id="account-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Repite la contraseña"><button class="lobby-password-toggle" type="button" data-action="toggle-password" data-target="account-confirm" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button></span></label>
-            <button class="button primary auth-submit" type="submit" ${authBusy ? "disabled" : ""}>${hasAccounts ? "Crear segunda cuenta" : "Crear cuenta"}</button>
-          </form>` : ""}
-          ${hasAccounts ? `<form id="login-form" class="stack login-form auth-login-form">
-            <label>Cuenta<select name="name" autocomplete="username" required>${options}</select></label>
-            <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
-            <button class="button ${full ? "primary" : "secondary"}" type="submit" ${authBusy ? "disabled" : ""}>Entrar</button>
-          </form>` : ""}
-        </div>
-      </details>
       <details class="lobby-section" name="lobby-sections" data-section="agreements">
         <summary>
-          <span class="lobby-section-icon" aria-hidden="true">02</span>
+          <span class="lobby-section-icon" aria-hidden="true">01</span>
           <span class="lobby-section-label"><strong>Acuerdos</strong></span>
           <span class="lobby-chevron" aria-hidden="true">+</span>
         </summary>
@@ -95,13 +127,15 @@ export function renderAuth(state, authBusy) {
       </details>
       <details class="lobby-section" name="lobby-sections" data-section="rules">
         <summary>
-          <span class="lobby-section-icon" aria-hidden="true">03</span>
+          <span class="lobby-section-icon" aria-hidden="true">02</span>
           <span class="lobby-section-label"><strong>Reglas</strong></span>
           <span class="lobby-chevron" aria-hidden="true">+</span>
         </summary>
         <div class="lobby-content">${renderLobbyList(state, "rules", "Regla")}</div>
       </details>
     </div>
+    ${renderProfileChoices(state, selectedProfileIndex)}
+    ${renderProfileForm(state, authBusy, selectedProfileIndex)}
   </div>`;
 }
 
@@ -175,13 +209,15 @@ function renderChallenge(state) {
 }
 
 function renderTurnCats(state) {
-  const players = [state.accounts[0] || null, state.accounts[1] || null];
+  const players = [getProfileAccount(state, 0), getProfileAccount(state, 1)];
   const activePlayer = state.accounts[state.turnIndex % state.accounts.length];
 
   return `<div class="turn-cats" role="group" aria-label="Turno de los participantes">
     ${players.map((player, index) => {
       const active = player && player.id === activePlayer.id;
-      const avatar = index === 0 ? "cat-male-kimono.svg" : "cat-female-kimono.svg";
+
+            const avatar = index === 0 ? "cat-male-kimono-new.webp" : "cat-female-kimono-new.webp";
+
       const role = index === 0 ? "Gato macho" : "Gata hembra";
       const name = player ? escapeHtml(player.name) : "Perfil pendiente";
       const status = player ? active ? "Gira ahora" : "Siguiente turno" : "Esperando su perfil";

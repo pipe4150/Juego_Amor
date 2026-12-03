@@ -19,6 +19,7 @@ let currentAccountId = null;
 let timerInterval = null;
 let toastTimeout = null;
 let authBusy = false;
+let selectedProfileIndex = null;
 
 function notify(message) {
   toast.textContent = message;
@@ -76,7 +77,7 @@ function render() {
   if (!state.accounts.length || !currentAccountId) {
     stopTimer();
     const openSection = app.querySelector(".lobby-section[open]")?.dataset.section;
-    app.innerHTML = renderAuth(state, authBusy);
+    app.innerHTML = renderAuth(state, authBusy, selectedProfileIndex);
     if (openSection) {
       const section = Array.from(app.querySelectorAll(".lobby-section"))
         .find(item => item.dataset.section === openSection);
@@ -106,7 +107,18 @@ async function createAccount(event) {
   const password = String(values.get("password") || "");
   const confirm = String(values.get("confirm") || "");
 
+  if (selectedProfileIndex !== 0 && selectedProfileIndex !== 1) {
+    return notify("Elige primero el gato que te representa.");
+  }
   if (state.accounts.length >= 2) return notify("Ya existen las dos cuentas locales permitidas.");
+  if (state.accounts.some((account, index) => {
+    const profileIndex = account.profileIndex === 0 || account.profileIndex === 1
+      ? account.profileIndex
+      : index;
+    return profileIndex === selectedProfileIndex;
+  })) {
+    return notify("Ese perfil ya tiene una cuenta. Elige el gato para entrar.");
+  }
   if (name.length < 2 || name.length > 24) return notify("El nombre debe tener entre 2 y 24 caracteres.");
   if (state.accounts.some(account => account.name.toLowerCase() === name.toLowerCase())) {
     return notify("Ese nombre de usuario ya existe; elijan otro.");
@@ -127,6 +139,7 @@ async function createAccount(event) {
     const account = {
       id: createId("account"),
       name,
+      profileIndex: selectedProfileIndex,
       salt,
       digest: await derivePasswordDigest(password, salt)
     };
@@ -221,6 +234,22 @@ function removeLobbyEntry(button) {
 
 function handleAction(button) {
   const action = button.dataset.action;
+
+  if (action === "select-profile") {
+    const profileIndex = Number(button.dataset.profileIndex);
+    if (profileIndex !== 0 && profileIndex !== 1) return notify("No se reconoció este perfil.");
+    selectedProfileIndex = profileIndex;
+    render();
+    const field = app.querySelector(".profile-form input:not([type='hidden'])");
+    if (field instanceof HTMLInputElement) field.focus();
+    return;
+  }
+
+  if (action === "clear-profile") {
+    selectedProfileIndex = null;
+    render();
+    return;
+  }
 
   if (action === "remove-lobby-entry") {
     removeLobbyEntry(button);
@@ -339,6 +368,7 @@ function handleAction(button) {
   if (action === "logout") {
     stopTimer();
     currentAccountId = null;
+    selectedProfileIndex = null;
     render();
   }
 }
